@@ -171,7 +171,10 @@ public class SingleDimen {
 //						System.out.print(arr[i]+" ");
 //					}
 //		}
+
+
 		
+//Average
 //				int sum=0;
 //				for(int i=0;i<arr.length;i++)
 //				{
@@ -180,7 +183,9 @@ public class SingleDimen {
 //				double average=(double)sum/arr.length;
 //				System.out.println("Sum is:"+sum);
 //				System.out.println("Average is:"+average);
-		//Sum of ele at even position in array
+
+		
+//Sum of ele at even position in array
 //				int sum=0;
 //				for(int i=0;i<arr.length;i++)
 //				{
@@ -196,6 +201,7 @@ public class SingleDimen {
 //					System.out.print(arr[i]+" ");
 //				}		
 
+		
 //Even or odd
 //		Scanner sc = new Scanner(System.in);
 //		System.out.print("Enter size of array : ");

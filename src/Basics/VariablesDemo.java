@@ -23,19 +23,19 @@ public class VariablesDemo {
 	
 // Instance variable : A variable declared inside a class but outside methods is an instance variable.
 
-	int age = 21;  // Instance variable
-
-    void display() {
-        System.out.println(age);
-    }
-
-    public static void main(String[] args) {
-
-        Student s1 = new Student();
-        Student s2 = new Student();
-
-        s1.display();
-        s2.display();
-    }
-	    
+//	int age = 21;  // Instance variable
+//
+//    void display() {
+//        System.out.println(age);
+//    }
+//
+//    public static void main(String[] args) {
+//
+//        Student s1 = new Student();
+//        Student s2 = new Student();
+//
+//        s1.display();
+//        s2.display();
+//    }
+//	    
 }

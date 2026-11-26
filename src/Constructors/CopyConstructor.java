@@ -2,7 +2,6 @@ package Constructors;
 
 public class CopyConstructor {
 
- 
 			int pid;
 			String name;
 			double price;
@@ -16,8 +15,7 @@ public class CopyConstructor {
 			{
 				this.pid=p1.pid;
 				this.name=p1.name;
-				this.price=p1.price;
-				
+				this.price=p1.price;				
 			}
 		void display()
 			{

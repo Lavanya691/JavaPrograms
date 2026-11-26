@@ -16,6 +16,7 @@ public class RPSApplication {
         }
         String us = arr[userchoice];
         System.out.println("User Choice: " + us);
+        
         Random rm = new Random();
         int comch = rm.nextInt(3);
         String comchoice = arr[comch];

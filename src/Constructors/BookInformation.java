@@ -21,8 +21,7 @@ public class BookInformation {
 	}
 	public static void main(String[] args) {
 		BookInformation b1 = new BookInformation();
-		BookInformation b2 = new BookInformation();
-		b2.display();
+		b1.display();
 		
 
 	}

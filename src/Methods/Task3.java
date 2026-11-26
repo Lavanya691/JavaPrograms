@@ -20,10 +20,8 @@ public class Task3 {
 		}
 	}
 	public double calculateBill() {
-		
         double bill = quantity * price;
-        return bill;
-		
+        return bill;		
 	}
 	public double calculateDiscount(double bill) {
 	    double discount = 0;
