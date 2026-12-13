@@ -1,4 +1,19 @@
+
+# Java compiled files
+*.class
 bin/
+
+# Eclipse files
+.metadata/
 .settings/
-.classpath
 .project
+.classpath
+
+# IDE files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
