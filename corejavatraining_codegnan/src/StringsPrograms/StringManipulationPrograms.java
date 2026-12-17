@@ -245,5 +245,143 @@ public class StringManipulationPrograms {
 //		}else {
 //			System.out.println("false");
 //		}
-	}
-}
+//	}
+//}
+		
+		
+		
+		
+		
+		
+//practice assingnment 
+// 1. Count Characters in a String
+
+class CountCharacters {
+	    public static void main(String[] args) {
+             String str = "Hello";
+             System.out.println("Number of characters: " + str.length());
+		    }
+		}
+
+
+// 2. Count Vowels and Consonants
+
+class VowelsConsonants {
+		    public static void main(String[] args) {
+		    	String str = "education";
+		    }
+		    int vowels = 0, consonants = 0;
+            for (int i = 0; i < str.length(); i++) {
+            	char ch = str.charAt(i);
+            }
+            if (ch == 'a' || ch == 'e' || ch == 'i' ||
+		                ch == 'o' || ch == 'u' ||
+		                ch == 'A' || ch == 'E' || ch == 'I' ||
+		                ch == 'O' || ch == 'U') {
+		                vowels++;
+		    }else if (Character.isLetter(ch)) {
+		                consonants++;
+		            }
+		        }
+		        System.out.println("Vowels: " + vowels);
+		        System.out.println("Consonants: " + consonants);
+		    }
+		}
+
+
+// 3. Convert String to Uppercase and Lowercase
+
+class UpperLower {
+		    public static void main(String[] args) {
+
+		        String str = "Java Programming";
+
+		        System.out.println("Uppercase: " + str.toUpperCase());
+		        System.out.println("Lowercase: " + str.toLowerCase());
+		    }
+		}
+
+
+// 4. Reverse a String
+
+class ReverseString {
+		    public static void main(String[] args) {
+
+		        String str = "Hello";
+
+		        for (int i = str.length() - 1; i >= 0; i--) {
+		            System.out.print(str.charAt(i));
+		        }
+		    }
+		}
+
+
+// 5. Check Whether a String is Palindrome
+
+class PalindromeString {
+		    public static void main(String[] args) {
+
+		        String str = "madam";
+		        String rev = "";
+
+		        for (int i = str.length() - 1; i >= 0; i--) {
+		            rev = rev + str.charAt(i);
+		        }
+
+		        if (str.equals(rev)) {
+		            System.out.println("Palindrome");
+		        }
+		        else {
+		            System.out.println("Not Palindrome");
+		        }
+		    }
+		}
+
+
+// 6. Count Spaces in a String
+class CountSpaces {
+		    public static void main(String[] args) {
+		        String str = "Java is easy";
+		        int count = 0;
+
+		        for (int i = 0; i < str.length(); i++) {
+
+		            if (str.charAt(i) == ' ') {
+		                count++;
+		            }
+		        }
+
+		        System.out.println("Number of spaces: " + count);
+		    }
+		}
+
+
+		// 7. Count Alphabets, Digits and Special Characters
+
+		class CountCharactersType {
+		    public static void main(String[] args) {
+
+		        String str = "Java123@#";
+
+		        int alphabets = 0, digits = 0, special = 0;
+
+		        for (int i = 0; i < str.length(); i++) {
+
+		            char ch = str.charAt(i);
+
+		            if (Character.isLetter(ch)) {
+		                alphabets++;
+		            }
+		            else if (Character.isDigit(ch)) {
+		                digits++;
+		            }
+		            else {
+		                special++;
+		            }
+		        }
+
+		        System.out.println("Alphabets: " + alphabets);
+		        System.out.println("Digits: " + digits);
+		        System.out.println("Special Characters: " + special);
+		    }
+		}
