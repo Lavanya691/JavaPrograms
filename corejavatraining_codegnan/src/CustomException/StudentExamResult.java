@@ -33,7 +33,7 @@ public class StudentExamResult {
 	
 	public void checkResult() {
 		if(marks1<35 || marks2<35 || marks3<35) {
-			throw new FailException("FResult : Failed");
+			throw new FailException("Result : Failed");
 		}
 		System.out.println("Result :Pass");		
 	}
@@ -60,8 +60,7 @@ public class StudentExamResult {
 		     System.out.printf("Percentage : %.2f%%\n",percentage);
 		     
 		     //check Result
-		     s1.checkResult();
-		     
+		     s1.checkResult();		     
 		 }catch(InvalidMarksException e){
 			 System.out.println("Error: Marks should be between 0 and 100!");		 
 		 }
