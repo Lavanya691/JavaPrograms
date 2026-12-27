@@ -1,97 +1,47 @@
 package Sysnchronization;
-class FoodPreparation {
 
-    boolean foodReady = false;
-
-    synchronized void waitForFood() {
-
-        System.out.println("Waiter: Received customer order.");
-
-        while (!foodReady) {
-            try {
-                System.out.println("Waiter: Food is not ready. Waiting...");
-                wait();
-            } catch (InterruptedException e) {
-                System.out.println(e);
-                return;
-            }
-        }
-
-        System.out.println("Waiter: Received notification.");
-        System.out.println("Waiter: Serving food to customer.");
-    }
-
-    synchronized void prepareFood() {
-
-        System.out.println("Chef: Started preparing food.");
-
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            System.out.println(e);
-            return;
-        }
-
-        foodReady = true;
-
-        System.out.println("Chef: Food preparation completed.");
-        System.out.println("Chef: Notifying waiter.");
-
-        notify();
-    }
+class Restaurant{
+	
+	boolean isFoodReady = false;
+	synchronized void foodServes() throws InterruptedException{
+		System.out.println(Thread.currentThread().getName()+ ": Gave menucard to customer");
+		while(!isFoodReady) {
+			System.out.println(Thread.currentThread().getName()+ ": Waiting for food");
+			wait();
+		}
+		System.out.println(Thread.currentThread().getName()+ ": Waiter is Serving Food");
+		isFoodReady = false;
+	}
+		
+	synchronized void foodPrepared() throws InterruptedException {
+		System.out.println(Thread.currentThread().getName()+ ": Chef Preparing food");		
+		isFoodReady = true;
+		System.out.println(Thread.currentThread().getName()+ ": food is ready to serve");
+		notify();		
+	}
 }
-
-class WaiterThread extends Thread {
-
-    FoodPreparation f;
-
-    WaiterThread(FoodPreparation f) {
-        this.f = f;
-    }
-
-    public void run() {
-        f.waitForFood();
-    }
-}
-
-class ChefThread extends Thread {
-
-    FoodPreparation f;
-
-    ChefThread(FoodPreparation f) {
-        this.f = f;
-    }
-
-    public void run() {
-        f.prepareFood();
-    }
-}
-
+	
 public class FoodPreparationandServing {
-
-    public static void main(String[] args) {
-
-        FoodPreparation f = new FoodPreparation();
-
-        WaiterThread w = new WaiterThread(f);
-        ChefThread c = new ChefThread(f);
-
-        w.start();
-
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            System.out.println(e);
-        }
-
-        c.start();
-
-        try {
-            w.join();
-        } catch (InterruptedException e) {
-            System.out.println(e);
-        }
-
-        System.out.println("Customer: Enjoying the food.");
+    public static void main(String[] args) throws InterruptedException {
+    	Restaurant r = new Restaurant();
+    	Thread t1= new Thread(()->{
+    		try {
+    			r.foodServes();
+    		}
+    		catch(InterruptedException e) {
+    			e.printStackTrace();
+    		}
+    	}, "Waiter");
+    	Thread t2= new Thread(()->{
+    		try {
+    			r.foodPrepared();
+    		}catch(InterruptedException e) {
+    			e.printStackTrace();
+    		}
+    	}, "Chef");
+    	t1.start();
+    	Thread.sleep(2000);
+    	t2.start();
+    	
     }
 }
