@@ -27,11 +27,12 @@ public class Student1 implements Comparable<Student1> {
 		return "Student1 [sid=" + sid + ", name=" + name + "]";
 	}
 
-
+	
+	
 	@Override
 	public int compareTo(Student1 s1) {
 		return this.name.compareTo(s1.name);
-	}
+	}		
 
 
 //	@Override

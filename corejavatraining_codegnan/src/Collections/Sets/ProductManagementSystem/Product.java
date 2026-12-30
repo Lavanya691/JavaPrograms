@@ -1,6 +1,8 @@
 package Collections.Sets.ProductManagementSystem;
 
-public class Product {
+import java.util.TreeSet;
+
+public class Product implements Comparable<Product>{
 	private int productId;
 	private String productName;
 	private String category;
@@ -38,11 +40,17 @@ public class Product {
 	}
 	@Override
 	public String toString() {
-		return "Product [productId=" + productId + ", productName=" + productName + ", category=" + category
-				+ ", price=" + price + "]";
+	    return "Product ID: " + productId +
+	           "\nProduct Name: " + productName +
+	           "\nCategory: " + category +
+	           "\nPrice: " + price +
+	           "\n----------------------\n";
 	}
+	@Override
+	public int compareTo(Product o) {
+		return this.productId -o.productId;
+	}
+		
 	
-	
-
-
 }
+	

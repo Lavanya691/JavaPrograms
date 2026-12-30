@@ -234,6 +234,11 @@ public class StringManipulationPrograms {
 //		String s1 = "anagram";
 //		String s2 = "nagaram";
 //		
+//		if(s1.length() != s2.length()) {
+//			System.out.println("Not anagram");
+//			return ;
+//		}
+//		
 //		char[] a = s1.toCharArray();
 //		char[] b = s2.toCharArray();
 //		
@@ -241,16 +246,31 @@ public class StringManipulationPrograms {
 //		Arrays.sort(b);
 //		
 //		if(Arrays.equals(a,b)) {
-//			System.out.println("true");
+//			System.out.println("Anagram");
 //		}else {
-//			System.out.println("false");
+//			System.out.println("Not anagram");
 //		}
-//	}
-//}
-		
-		
-		
-		
+	
+
+//method 2 
+		String s1 = "add";
+		String s2= "dad";
+		int arr[] = new int[256];
+		if(s1.length() != s2.length()) {
+			System.out.println("Not anagram");
+			return;
+		}
+		for(int i=0;i<s1.length();i++) {
+			arr[s1.charAt(i)]++;
+			arr[s2.charAt(i)]--;
+		}
+		for(int i=0;i<arr.length;i++) {
+			if(arr[i] != 0) {
+				System.out.println("Not anagram");
+				return;
+			}
+		}
+		System.out.println("Anagram");
 		
 		
 //practice assingnment 
